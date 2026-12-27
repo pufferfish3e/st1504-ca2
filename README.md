@@ -79,18 +79,19 @@ st1504-ca2/
 │   │   ├── vae_improvement.ipynb
 │   │   ├── gan_baseline.ipynb
 │   │   ├── gan_improvement.ipynb
-│   │   └── vae_gan_comparison.ipynb
+│   │   ├── vae_gan_comparison.ipynb
+│   │   ├── ptToh5.ipynb          # exports .pt weights to .h5
+│   │   ├── *.pt                  # Part A weights loaded by the notebooks
+│   │   └── final-images/         # 1,000 generated images, 100 per class
 │   └── part_b/
 │       ├── rl_baseline.ipynb
 │       └── rl_improvement.ipynb
-├── models/
-├── model_checkpoints/
-├── results/
-├── images/
-├── papers/
-├── contributions/
-├── requirements.txt
-└── ST1504 CA2.pdf
+├── model_checkpoints/            # .h5 weights (Part B loads these)
+├── models/part_a/                # .h5 exports of the Part A models
+├── results/                      # metrics JSON and sample grids
+├── images/                       # diagrams used in the notebooks
+├── papers/                       # individual research paper and notebooks
+└── requirements.txt
 ```
 
 ## Setup
@@ -153,7 +154,7 @@ vae_gan_eda.ipynb
 Both final models → vae_gan_comparison.ipynb
 ```
 
-The comparison notebook loads `models/vae_final.pt`, `models/gan_final.pt` and the shared evaluator at `models/vae_classifier.pt`.
+The comparison notebook loads `vae_final_best.pt`, `best_gan.pt` and the shared evaluator `vae_classifier.pt` from `notebooks/part_a/`, and writes the 1,000 generated images to `notebooks/part_a/final-images/`.
 
 ### Part B
 

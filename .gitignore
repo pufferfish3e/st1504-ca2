@@ -39,3 +39,13 @@ cifar-10-*/
 *.pth
 *.ckpt
 *.keras
+
+# Local environments and OS files
+.venv/
+.DS_Store
+Thumbs.db
+
+# Scratch output (rendered PDF pages, rollout GIFs, resume checkpoints)
+tmp/
+img/rollouts/
+*.resume.pt
